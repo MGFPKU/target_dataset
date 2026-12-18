@@ -78,18 +78,20 @@ def push_repo(repo, repo_dir, commit_sha, changed_paths, deleted_paths=()):
         assert got == blob_sha, f'blob sha mismatch {path}: {got} != {blob_sha}'
         print(f'  blob {path}: {blob_sha[:10]} ok')
 
-    # Post the complete tree listing (no base_tree): GitRPC rejects base_tree
-    # chains through intermediate trees not referenced by any remote commit,
-    # and mixed add/delete rounds against a base tree.
+    # Post the complete tree as a flat recursive listing (no base_tree):
+    # GitRPC rejects base_tree chains through intermediate trees not referenced
+    # by any remote commit, and mixed add/delete rounds against a base tree.
+    # Nested paths make GitRPC construct the subtrees itself, so new
+    # directories don't need pre-existing remote tree objects.
     entries = []
-    for line in git(repo_dir, 'ls-tree', '-z', f'{commit_sha}^{{tree}}').split(b'\0'):
+    for line in git(repo_dir, 'ls-tree', '-r', '-z', f'{commit_sha}^{{tree}}').split(b'\0'):
         if not line:
             continue
         mode, typ, rest = line.split(b' ', 2)
         sha, path = rest.split(b'\t', 1)
+        assert typ == b'blob'
         entries.append({'path': path.decode(), 'mode': mode.decode(),
-                        'type': 'tree' if typ == b'tree' else 'blob',
-                        'sha': sha.decode()})
+                        'type': 'blob', 'sha': sha.decode()})
     got_tree = api('POST', f'/repos/{repo}/git/trees', {'tree': entries})['sha']
     assert got_tree == tree_sha, f'tree sha mismatch: {got_tree} != {tree_sha}'
     print(f'  tree: {got_tree[:10]} ok')
