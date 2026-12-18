@@ -74,7 +74,7 @@ Additionally:
 
 ### Basic structure
 
-    python extract_target_candidates.py \
+    python scripts/extract_target_candidates.py \
       --input <input_folder> \
       --output <output_file> \
       --source <pdf|html> \
@@ -84,14 +84,14 @@ Additionally:
 
 **Chinese HTML**
 
-    python extract_target_candidates.py \
+    python scripts/extract_target_candidates.py \
       --lang cn --source html \
       --input ./data/html_cn \
       --output ./outputs/cn_html.xlsx
 
 **Chinese PDF with OCR**
 
-    python extract_target_candidates.py \
+    python scripts/extract_target_candidates.py \
       --lang cn --source pdf --ocr \
       --tesseract-lang chi_sim \
       --input ./data/pdf_cn \
@@ -99,7 +99,7 @@ Additionally:
 
 **English PDF**
 
-    python extract_target_candidates.py \
+    python scripts/extract_target_candidates.py \
       --lang en --source pdf \
       --input ./data/pdf_en \
       --output ./outputs/en_pdf.csv
@@ -136,30 +136,30 @@ Accepted updates are committed to `China_Climate_Target_Tracker_cn.xlsx` / `Chin
 uploaded to the latest GitHub Release, where the companion website picks
 them up.
 
-Data revisions are applied via `revisions.py`, which keeps every step of the
+Data revisions are applied via `scripts/revisions.py`, which keeps every step of the
 revision process as a subcommand. Fix subcommands run as a dry-run check by
 default; add `--apply` to write (a `.bak` backup is made first).
 
-    python revisions.py compare                # CN/EN consistency check (read-only)
-    python revisions.py data --apply           # fix data diffs found by compare
-    python revisions.py category-a --apply     # A-list category fixes + EN Energy|Power row order
-    python revisions.py category-b --apply     # B-list category fixes (user-judged)
-    python revisions.py direction --apply      # direction-column wording fixes
-    python revisions.py direction2 --apply     # contradictory direction+value combinations
-    python revisions.py direction3 --apply     # direction/value wording vs 政策原文
-    python revisions.py direction3b --apply    # direction/value wording vs 政策原文 (round 3b)
-    python revisions.py rename-categories      # drop the 目标/target suffix (writes immediately)
-    python revisions.py restructure-taxonomy --apply  # 18 -> 16 category taxonomy per Revision Rationale
-    python revisions.py clear-changelog --apply       # remove changelog rows from 说明/README, leaving one blank row
-    python revisions.py unify-percent          # EN "X percent" -> "X%" (writes immediately)
-    python revisions.py add-ip2604             # add the IP2604 target (writes immediately)
-    python revisions.py wording-fix --apply    # wording vs 政策原文 (CN first, EN mirrors CN)
-    python revisions.py fix-period --apply     # 来源 sheet: letter codes -> period values
-    python revisions.py wording2 --apply       # AP1802 metric + 约/左右 hedge alignment + O1802 baseline
-    python revisions.py fix-double-space --apply  # EN: collapse double-space typos in metric/mag/sentence
+    python scripts/revisions.py compare                # CN/EN consistency check (read-only)
+    python scripts/revisions.py data --apply           # fix data diffs found by compare
+    python scripts/revisions.py category-a --apply     # A-list category fixes + EN Energy|Power row order
+    python scripts/revisions.py category-b --apply     # B-list category fixes (user-judged)
+    python scripts/revisions.py direction --apply      # direction-column wording fixes
+    python scripts/revisions.py direction2 --apply     # contradictory direction+value combinations
+    python scripts/revisions.py direction3 --apply     # direction/value wording vs 政策原文
+    python scripts/revisions.py direction3b --apply    # direction/value wording vs 政策原文 (round 3b)
+    python scripts/revisions.py rename-categories      # drop the 目标/target suffix (writes immediately)
+    python scripts/revisions.py restructure-taxonomy --apply  # 18 -> 16 category taxonomy per Revision Rationale
+    python scripts/revisions.py clear-changelog --apply       # remove changelog rows from 说明/README, leaving one blank row
+    python scripts/revisions.py unify-percent          # EN "X percent" -> "X%" (writes immediately)
+    python scripts/revisions.py add-ip2604             # add the IP2604 target (writes immediately)
+    python scripts/revisions.py wording-fix --apply    # wording vs 政策原文 (CN first, EN mirrors CN)
+    python scripts/revisions.py fix-period --apply     # 来源 sheet: letter codes -> period values
+    python scripts/revisions.py wording2 --apply       # AP1802 metric + 约/左右 hedge alignment + O1802 baseline
+    python scripts/revisions.py fix-double-space --apply  # EN: collapse double-space typos in metric/mag/sentence
 
-Run `python revisions.py` without arguments for the full subcommand help.
-When github.com is unreachable, `push_via_api.py` pushes commits through the
+Run `python scripts/revisions.py` without arguments for the full subcommand help.
+When github.com is unreachable, `scripts/push_via_api.py` pushes commits through the
 GitHub API instead of `git push`.
 
 ---
