@@ -126,6 +126,40 @@ def commits_to_push(repo, d, head):
     return todo[::-1], sha
 
 
+STATS_PATH = 'webstats_report.html'
+
+
+def stats_refresh(repo, repo_dir):
+    """Sync the remote stats file into the local repo before pushing.
+
+    The VPS cron pushes weekly webstats_report.html updates to GitHub via the
+    Contents API; those commits are never in local history (github.com is
+    blocked locally). Recreate the file as a local commit so the full-tree
+    pushes below keep the remote's latest stats content instead of reverting
+    it."""
+    try:
+        info = api('GET', f'/repos/{repo}/contents/{STATS_PATH}')
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return
+        raise
+    remote_bytes = base64.b64decode(info['content'])
+    try:
+        head_bytes = git(repo_dir, 'cat-file', 'blob', f'HEAD:{STATS_PATH}')
+        if head_bytes == remote_bytes:
+            return
+    except subprocess.CalledProcessError:
+        pass
+    local_path = os.path.join(repo_dir, STATS_PATH)
+    with open(local_path, 'wb') as f:
+        f.write(remote_bytes)
+    git(repo_dir, 'add', STATS_PATH)
+    git(repo_dir, 'commit', '-m',
+        'Sync webstats_report.html from remote (weekly auto-update)',
+        '--', STATS_PATH)
+    print(f'=== {repo}: synced {STATS_PATH} from remote, committed')
+
+
 RELEASE_ASSETS = ('China_Climate_Target_Tracker_cn.xlsx', 'China_Climate_Target_Tracker_en.xlsx', 'Data_sources.zip')
 
 
@@ -179,6 +213,8 @@ if __name__ == '__main__':
             if not os.path.isdir(os.path.join(d, '.git')):
                 print(f'=== {repo} skipped (no local repo at {d})')
                 continue
+            if repo == 'MGFPKU/target_dataset':
+                stats_refresh(repo, d)
             head = git(d, 'rev-parse', 'HEAD').decode().strip()
             rsha = remote_sha(repo)
             if rsha == head:
@@ -187,12 +223,22 @@ if __name__ == '__main__':
             todo, base = commits_to_push(repo, d, head)
             fast_fwd = base == rsha
             if rsha and not fast_fwd:
-                msg = api('GET', f'/repos/{repo}/git/commits/{rsha}')['message']
-                print(f'{repo}: remote main {rsha[:10]} ("{msg[:60]}") is not in '
-                      f'local history; pushing {len(todo)} commit(s) would overwrite it')
-                if '--force' not in sys.argv:
-                    print('re-run with --force to overwrite remote main')
-                    sys.exit(1)
+                only_stats = False
+                try:
+                    cmp = api('GET', f'/repos/{repo}/compare/{base}...{rsha}')
+                    only_stats = {f['filename'] for f in cmp.get('files', [])} == {STATS_PATH}
+                except Exception:
+                    pass
+                if only_stats:
+                    print(f'{repo}: remote-first commits only touch {STATS_PATH}; '
+                          f'content already synced, proceeding')
+                else:
+                    msg = api('GET', f'/repos/{repo}/git/commits/{rsha}')['message']
+                    print(f'{repo}: remote main {rsha[:10]} ("{msg[:60]}") is not in '
+                          f'local history; pushing {len(todo)} commit(s) would overwrite it')
+                    if '--force' not in sys.argv:
+                        print('re-run with --force to overwrite remote main')
+                        sys.exit(1)
             print(f'=== {repo}: {len(todo)} commit(s) to push')
             for sha in todo:
                 push_repo(repo, d, sha, *commit_paths(d, sha))
