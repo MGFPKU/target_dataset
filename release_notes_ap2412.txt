@@ -1,0 +1,9 @@
+Added five quantified targets from the Special Action Plan for Energy Saving and Carbon Reduction in the Cement Industry (NDRC et al., 发改环资〔2024〕733号, 2024-05-27; source AP2412), complementing the two targets from this plan already in the dataset:
+
+1. Energy savings of about 5 million tce from cement-industry retrofits and equipment upgrades (2024–2025)
+2. Share of cement kiln production lines using alternative fuel technologies: 30% by end-2025
+3. Share of alternative fuel consumption in the cement industry: strive for 10% by end-2025
+4. Share of clean transportation in the cement industry: 50% by end-2025
+5. Total waste comprehensively utilized by the cement industry: 800 million tonnes by end-2025
+
+Also fixed the AP2412 entry in the sources sheet (target mark NO-TAR → TAR, covered period 2024–2025). CN and EN datasets updated in parallel; last-update date set to 2026-11-10.

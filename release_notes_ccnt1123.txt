@@ -1,0 +1,8 @@
+Added eight quantified targets from four national policies (CCNT biweekly window 2026-10-26 → 2026-11-23):
+
+1. Action Plan for the Promotion and Application of New Energy Ships in Inland Waterways (2026–2030) (Ministry of Transport et al., 交水发〔2026〕127号; source AP2609) — four targets: inland new energy ship fleet to double by 2028 vs 2025; electric transport ships exceeding 1,000; methanol-powered ships exceeding 100; and 3,000 kilometers of zero-carbon waterway transport corridors.
+2. Implementation Plan for Accelerating the Establishment of a Carbon Emission Dual-Control Working System in the Industrial and Information Technology Sector (2026–2030) (MIIT; source IP2605) — two targets: around 400 rules and standards for carbon footprint accounting of key industrial products; around 500 national-level zero-carbon factories and zero-carbon computing facilities by 2030.
+3. Implementation Opinions on Promoting the Integrated Development of Coal Power and New Energy (National Energy Administration, 国能发电力〔2026〕69号; source O2604) — integrated projects' annual carbon emission level to fall by more than 5% (striving for more than 10%) compared with the pre-integration level.
+4. Notice on Advancing Higher-Level and Higher-Quality Energy Conservation and Carbon Reduction Work in Venue-Type Public Institutions (National Government Offices Administration et al., 国管节能〔2026〕235号; source N2607) — per capita energy consumption in venue-type public institutions down 5% by 2030 vs 2025.
+
+CN and EN datasets updated in parallel; four new sources registered (AP2609, IP2605, O2604, N2607); original documents added to Data_sources; last-update date set to 2026-11-23.

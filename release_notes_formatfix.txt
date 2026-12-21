@@ -1,0 +1,20 @@
+Formatting-only release; no data values changed.
+
+Fixes in both CN and EN workbooks:
+
+1. README sheet (说明 / README):
+   - Restored five column-B labels that were accidentally dropped during the September category consolidation: Baseline, Target_Year_or_Period, Count, Target_Category, Accountability.
+   - Corrected merged-cell ranges (B39:B45, B46:B62, B63:B68) and removed stale/empty merges.
+   - Realigned the category descriptions in column E with the 16 categories in column C: removed the two orphaned descriptions left over from the deleted "coal power" and "green innovation" categories (18 → 16), shifted the remaining descriptions up, and deleted the two now-empty rows.
+
+2. All data sheets and the Sources sheet:
+   - Normalised font, size, fill colour, borders, alignment and row height of rows added or edited by scripts so they match the original template (Arial Narrow 11; Industry sheet 12; Sources sheet 8/11 by column), replacing the default Calibri 10 without fill or borders.
+
+3. Sources sheet (来源 / Sources):
+   - Corrected the fill colour of the script-added rows: they now copy the per-column styles of the nearest original row in the same section instead of the grey title band.
+   - Restored missing hyperlinks: every URL cell in column N (来源链接 / Source link) is now a working link (61 links added per workbook; 514/514 URL cells linked).
+
+4. Overview sheet (概览 / Overview), "number of targets by category" block:
+   - Removed the two leftover empty bordered rows left behind by the two deleted categories and closed the block border at the bottom of the 16-category table.
+
+All data values verified cell-by-cell to be unchanged (0 differences).
