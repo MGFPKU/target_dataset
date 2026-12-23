@@ -129,12 +129,19 @@ The repository also contains the curated climate-target dataset:
 
 ### Update cycle
 
-The dataset is updated on a roughly two-week cycle. Candidate policy
-documents are scraped from source websites, new or changed target sentences
-are extracted, and each candidate is manually reviewed before acceptance.
-Accepted updates are committed to `China_Climate_Target_Tracker_cn.xlsx` / `China_Climate_Target_Tracker_en.xlsx` and
+The dataset is updated on a roughly two-week cycle. New national policy
+documents are detected in the CCNT action database (ccnt.igdp.cn), their
+full texts are downloaded from government websites, candidate target
+sentences are extracted, and each candidate is screened against the
+inclusion and exclusion criteria in the Methodology section and manually
+reviewed before acceptance. Accepted updates are committed to
+`China_Climate_Target_Tracker_cn.xlsx` / `China_Climate_Target_Tracker_en.xlsx` and
 uploaded to the latest GitHub Release, where the companion website picks
 them up.
+
+Rejected candidates are recorded with their rationale in
+`ccnt_rejections.jsonl`, so screening decisions can be re-evaluated if the
+inclusion criteria change.
 
 Data revisions are applied via `scripts/revisions.py`, which keeps every step of the
 revision process as a subcommand. Fix subcommands run as a dry-run check by
@@ -164,7 +171,7 @@ GitHub API instead of `git push`.
 
 ---
 
-## 🧠 Methodology (brief)
+## 🧠 Methodology
 
 Candidate sentences are identified using:
 
@@ -187,6 +194,9 @@ Candidate sentences are identified using:
 - exclusion of structural elements (tables, appendices, dates)
 
 This approach prioritises coverage over precision.
+
+For the curated dataset, extracted candidates are screened against the
+inclusion and exclusion criteria below and manually reviewed before acceptance.
 
 ### Target inclusion and exclusion criteria
 
