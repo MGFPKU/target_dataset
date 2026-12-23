@@ -188,6 +188,70 @@ Candidate sentences are identified using:
 
 This approach prioritises coverage over precision.
 
+### Target inclusion and exclusion criteria
+
+The China Climate Target Tracker adopts a broad definition of climate and climate-relevant targets. It includes quantified policy commitments that directly address greenhouse gas (GHG) emissions or removals, support identifiable decarbonisation pathways, pursue complementary environmental objectives, or materially influence GHG emissions trajectories.
+
+#### Climate relevance
+
+A target is considered climate-relevant if it meets at least one of the following criteria:
+
+- **Direct climate mitigation:** The target directly addresses GHG emissions, emissions intensity or the preservation and enhancement of carbon sinks.
+- **Enabling decarbonisation:** The target supports technological, infrastructural, economic, institutional or behavioural changes relevant to decarbonisation. This includes, among others, energy efficiency, electrification, non-fossil energy deployment and integration, industrial transformation, green transportation, green technology development and climate finance.
+- **Complementary environmental objectives:** The target addresses environmental or resource-management objectives with identifiable linkages to climate mitigation. Relevant areas include pollution control, resource efficiency, waste management, recycling, the circular economy and the protection and restoration of ecosystems.
+- **Structural influence on emissions pathways:** The target materially influences energy supply and demand, production structures, infrastructure development or other structural drivers of GHG emissions. Such targets are included irrespective of whether their anticipated effect on emissions is positive, negative or uncertain. This includes, for instance, targets relating to fossil-fuel production, consumption and capacity development.
+
+Climate mitigation does not need to be the primary stated objective of a target, nor does the source document need to explicitly quantify its expected contribution to emissions reductions. However, an identifiable linkage to climate mitigation or to relevant structural drivers of emissions must exist.
+
+Climate relevance is assessed at the level of individual targets, taking into account the context in which they are formulated. Inclusion of a policy document in the underlying strategy database does not automatically qualify all targets contained within that document for inclusion.
+
+General economic, industrial, social, technological or environmental development targets without a sufficiently identifiable climate linkage are excluded, as are targets exclusively addressing climate adaptation.
+
+### Illustrative target screening examples
+
+These examples assume that all other eligibility requirements are satisfied. They draw on the September 2026 China Climate Target Tracker and hypothetical cases.
+
+Include clearly eligible targets; exclude only clearly ineligible targets; and flag for human review uncertain or context-dependent cases, retaining them in the output rather than automatically excluding them.
+
+#### Core and enabling targets
+
+| Illustrative target | Decision | Rationale |
+|---|---|---|
+| Reduce CO₂ emissions per unit of GDP by 17% | Include | Direct mitigation. |
+| Install 300,000 high-power charging facilities | Include | Enables transport electrification. |
+| Increase the share of railway freight in total freight turnover to 25% | Include | Supports modal shift. |
+| Increase energy-related R&D funding by more than 7% annually | Include | Supports energy-system transformation. |
+| Increase national R&D expenditure to 3% of GDP | Exclude | No specific climate linkage. |
+| Increase the share of the digital economy in GDP | Exclude | No identifiable decarbonisation objective. |
+
+#### Targets influencing emissions pathways
+
+| Illustrative target | Decision | Rationale |
+|---|---|---|
+| Increase annual coal production capacity to 4.1 billion tonnes | Include | Material influence on fossil-energy supply. |
+| Maintain annual crude oil production at 200 million tonnes | Include | Material influence on the energy system. |
+| Reduce crude steel production capacity by 100 to 150 million tonnes | Include | Influences carbon-intensive industrial capacity. |
+| Increase total manufacturing value added by 10% | Exclude | Too general to establish climate relevance. |
+| Increase the production capacity of an unrelated manufacturing sub-sector | Exclude | No identifiable material emissions linkage. |
+
+#### Complementary environmental targets
+
+| Illustrative target | Decision | Rationale |
+|---|---|---|
+| Increase annual recycled aluminium production to 11.5 million tonnes | Include | Substitution of energy-intensive primary materials. |
+| Reduce water consumption per tonne of steel | Include | Resource efficiency in a carbon-intensive industry. |
+| Increase livestock manure utilisation as fertiliser or biofuel to 80% | Include | Waste recovery and potential methane mitigation. |
+| Restore 20,000 hectares of coastal wetlands | Include | Preservation and enhancement of natural carbon sinks. |
+| Reduce particulate matter emissions from cement production by 50% | Include | Complementary pollution control in an emissions-intensive activity. |
+| Increase the number of protected animal species | Flag for review | Depends on the connection to ecosystem protection and carbon sinks. |
+| Achieve good groundwater quality at over 78% of monitoring points | Flag for review | Broader environmental objective; the mitigation linkage depends on context. |
+| Achieve a safe utilisation rate of contaminated farmland above 95% | Flag for review | Requires review of the linkage to land management and mitigation. |
+| Increase the number of national garden cities to 360 | Flag for review | Relevance depends on the underlying criteria for designation. |
+| Increase flood protection coverage | Exclude | Pure adaptation objective, unless a mitigation linkage can be established. |
+| Reduce noise pollution in residential areas | Exclude | No apparent mitigation linkage. |
+
+These examples address climate relevance only. Where the source context changes the interpretation of a target, the screening decision should reflect that context. Uncertainty about whether the climate linkage is sufficient warrants human review, not automatic exclusion.
+
 ---
 
 ## ⚠️ Limitations
