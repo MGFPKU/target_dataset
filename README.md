@@ -283,6 +283,22 @@ These examples address climate relevance only. Where the source context changes 
 
 ---
 
+## 📌 Version history
+
+### v2.0 (2026-12-23)
+
+Methodology formalised:
+
+- Explicit climate-relevance criteria and decision rules (include / exclude / flag for review) added to the Methodology section, together with 22 illustrative screening examples.
+- Rejected candidates are now logged with their rationale in `ccnt_rejections.jsonl`, so screening decisions can be re-evaluated if the criteria change.
+- No changes to target records; the dataset workbooks are relabelled v2.0.0.
+
+### v1.0 (up to 2026-12-22)
+
+Dataset as originally compiled and maintained, based on a broad definition of climate targets. Screening judgements were applied in practice but the inclusion/exclusion criteria were not formally documented.
+
+---
+
 ## 📜 License
 
 MIT License
