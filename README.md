@@ -291,7 +291,7 @@ Methodology formalised:
 
 - Explicit climate-relevance criteria and decision rules (include / exclude / flag for review) added to the Methodology section, together with 22 illustrative screening examples.
 - Rejected candidates are now logged with their rationale in `ccnt_rejections.jsonl`, so screening decisions can be re-evaluated if the criteria change.
-- No changes to target records; the dataset workbooks are relabelled version 2.0.
+- Two realised-outcome entries were removed after review (retrospective statistics rather than target commitments): the 95% share of new green buildings reached by 2023 (HL2404) and the 17.84% per-capita water-consumption decrease by 2015 (FYP1618). Their removal is recorded in `ccnt_rejections.jsonl` under the `realized_outcome` reason code.
 
 ### version 1.0 (up to 2026-12-22)
 
