@@ -77,14 +77,29 @@ tail -f /var/log/climate-tracker-update.log              # 更新日志
 
 - ~~**国内访问速度**：Cloudflare 免费版无中国边缘节点，国内访客走海外边缘，速度一般但稳定可用。~~
   **已解决（2026-11-22）**：ICP 备案后启用分线路直连，境内毫秒级直达 VPS（见第六节）。境外仍走 Cloudflare。
-- **VPS 单点**：无多副本/自动扩缩容。此项目流量小、数据小，单机足够；轻量 VPS 支持快照备份。
+- ~~**境外访问不稳定**：欧洲用户经 Cloudflare 边缘→隧道→北京 VPS，跨境链路拥塞导致 app 经常加载不出来。~~
+  **已解决（2026-12-24）**：新增法兰克福镜像（见第七节），境外线路直连欧服，欧洲节点实测首字节 4-20ms。
+- **VPS 单点**：境内/境外已双节点，但仍无多副本/自动扩缩容。此项目流量小、数据小，单机足够；轻量 VPS 支持快照备份。
 
 ## 六、分线路直连（2026-11-22 上线）
 
 ICP 备案完成后，境内访客不再绕行 Cloudflare 国际出口：
 
-- **DNS 分线路（DNSPod，NS 已从 Cloudflare 迁入）**：table/viz/goals 各两条记录——默认线路 A → 49.233.18.82；境外线路 CNAME → `fb6c7783-9dfb-4f66-ad2f-70e15a9901cc.cfargotunnel.com`；`@` 默认线路 A → VPS。
+- **DNS 分线路（DNSPod，NS 已从 Cloudflare 迁入）**：table/viz/goals（及 policy/policy-en、`@`）各两条记录——默认线路 A → 49.233.18.82；境外线路 2026-12-24 起 A → 43.165.7.140（法兰克福镜像，见第七节；原为 CNAME → `fb6c7783-9dfb-4f66-ad2f-70e15a9901cc.cfargotunnel.com`）。
 - **VPS nginx**（/etc/nginx/sites-available/climate）：80→301 HTTPS，443 反代 127.0.0.1:8001/8002/8003（WebSocket 透传、3600s 超时），apex 301 → table，default 404。
 - **HTTPS 证书**：acme.sh（/home/ubuntu/.acme.sh）签发 Let's Encrypt 通配符 `*.mgflab.org.cn`（DNS-01 经腾讯云 API，凭据在 account.conf 的 `SAVED_Tencent_SecretId/Key`），cron 自动续期；证书落 /home/ubuntu/acme-certs/，reloadcmd 经 sudo install 复制到 /etc/nginx/certs/ 并 reload nginx。
 - **防火墙**：腾讯云轻量控制台防火墙需放行 TCP 80/443（原默认仅 22）。
 - **健康检查**：climate-update.sh 每 5 分钟检测直连路径（curl https://table.mgflab.org.cn/），nginx/app 异常自动重启对应服务；cloudflared 由自身重连兜底，脚本仅在进程不在时重启。
+
+## 七、欧洲镜像（2026-12-24 上线）
+
+欧洲用户反映 app 频繁加载失败（欧洲→大陆跨境链路拥塞 + CF 隧道抖动），新增腾讯云法兰克福轻量镜像，境外流量不再经过大陆：
+
+- **架构**：境内用户不变（DNSPod 默认线路 → 北京 VPS 49.233.18.82 直连）；境外线路（table/viz/goals/policy/policy-en 及 @）A 记录 → 法兰克福 43.165.7.140 直连 nginx（无 Cloudflare，少一层故障点）。CF 隧道保留作为回滚后路。
+- **欧服部署**：`self_host/setup_eu.sh` 一键初始化（GitHub/PyPI 直连、无 cloudflared、时区 CST）；systemd 单元在 `eu/` 目录（无清华镜像环境变量），nginx 配置在 `nginx/` 目录（与北京一致）。证书 = 北京 acme.sh 目录整体拷贝（同 LE 账户通配符，各自独立续期，cron `36 5,11,17,23 * * *`）。
+- **更新链路**：欧服同样 5 分钟 git pull 五仓库 + 变更重启；健康检查走 127.0.0.1 回环（不依赖 DNS 线路）。policy.env（GITHUB_TOKEN）从北京拷贝，root:root 600。
+- **统计合并**：欧服每天 23:30 CST 跑 `webstats/stats_daily.sh`（SELF_IP 取 metadata 公网 IP，并排除 127.0.0.1 健康检查），经 SSH 密钥（/root/.ssh/id_eu → 北京 ubuntu authorized_keys）推到北京 `/opt/climate-tracker/webstats/eu_raw.json`；北京周报在 agg 与 build 之间跑 `merge.py` 合并。
+- **运维**：
+  - 欧服 SSH：ubuntu@43.165.7.140（轻量 ID lhins-a36hkssl）；防火墙 22/80/443（443 曾缺失，经 lighthouse API CreateFirewallRules 补上）。
+  - 回滚：DNSPod 把境外线路 5 条记录改回 CNAME `fb6c7783-9dfb-4f66-ad2f-70e15a9901cc.cfargotunnel.com` 即可（记录 ID：table 2456198217 / viz 2456198425 / goals 2456199100 / policy 2456223313 / policy-en 2456223317）。
+  - 验证：globalping（api.globalping.io）从 DE/GB/FR 探测，注意 query 参数要放 `query` 字段（放 path 会被编码成 %3F 导致 404 假象）。
